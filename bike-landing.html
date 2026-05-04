@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VELO — Premium Bikes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f2ed;
+      --cream: #ede9e0;
+      --rust: #c94f2a;
+      --rust-dark: #a13d1f;
+      --gold: #d4a843;
+      --gray: #6b6560;
+      --light-gray: #c8c3ba;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--rust);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease;
+      mix-blend-mode: normal;
+    }
+    .cursor-trail {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,79,42,0.4);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s ease;
+    }
+    body:has(a:hover) .cursor, body:has(button:hover) .cursor {
+      width: 20px; height: 20px;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 4rem;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--rust); }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      color: var(--light-gray);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--rust);
+      color: var(--white) !important;
+      padding: 0.6rem 1.5rem !important;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--rust-dark) !important; color: var(--white) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 4rem 4rem 4rem;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 9vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-title .accent { color: var(--rust); }
+    .hero-title .italic { font-family: 'DM Serif Display', serif; font-style: italic; color: var(--gold); }
+    .hero-sub {
+      margin-top: 2rem;
+      color: var(--light-gray);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 360px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-actions {
+      margin-top: 3rem;
+      display: flex; gap: 1rem; align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn-primary {
+      background: var(--rust);
+      color: var(--white);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--rust-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(245,242,237,0.25);
+      padding: 1rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--white); transform: translateY(-1px); }
+    .hero-stats {
+      margin-top: 4rem;
+      display: flex; gap: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1s forwards;
+    }
+    .stat-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--white);
+    }
+    .stat-val span { color: var(--rust); }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 0.25rem;
+    }
+
+    /* Hero right — visual */
+    .hero-right {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28vw;
+      color: rgba(201,79,42,0.04);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      animation: drift 20s linear infinite;
+    }
+    @keyframes drift {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-30px); }
+      100% { transform: translateX(0); }
+    }
+    .bike-visual {
+      position: relative; z-index: 2;
+      width: 90%;
+      opacity: 0;
+      animation: fadeIn 1.2s 0.6s forwards;
+    }
+    .bike-svg-wrap {
+      width: 100%;
+      filter: drop-shadow(0 40px 80px rgba(201,79,42,0.3));
+    }
+
+    /* diagonal divider */
+    .diagonal {
+      width: 100%; height: 80px;
+      background: var(--cream);
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+
+    /* MARQUEE */
+    .marquee-section {
+      background: var(--rust);
+      padding: 1rem 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+    .marquee-dot { color: rgba(255,255,255,0.4); }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* FEATURED BIKES */
+    .bikes-section {
+      background: var(--black);
+      padding: 8rem 4rem;
+    }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+    }
+    .section-link {
+      color: var(--light-gray);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid var(--gray);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .section-link:hover { color: var(--white); border-color: var(--white); }
+
+    .bikes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .bike-card {
+      background: #111;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+      group: true;
+    }
+    .bike-card:first-child {
+      grid-row: span 2;
+    }
+    .bike-card-inner {
+      padding: 2.5rem;
+      height: 100%;
+      display: flex; flex-direction: column;
+      transition: background 0.3s;
+    }
+    .bike-card:hover .bike-card-inner { background: #161616; }
+    .bike-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      border: 1px solid rgba(201,79,42,0.4);
+      padding: 0.25rem 0.6rem;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+    }
+    .bike-img-wrap {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem 0;
+      min-height: 180px;
+    }
+    .bike-card:first-child .bike-img-wrap { min-height: 300px; }
+    .bike-icon {
+      width: 100%;
+      max-width: 320px;
+      filter: brightness(0.9);
+      transition: transform 0.4s ease, filter 0.3s;
+    }
+    .bike-card:hover .bike-icon {
+      transform: scale(1.04) translateX(6px);
+      filter: brightness(1.05);
+    }
+    .bike-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+    .bike-desc {
+      color: var(--gray);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .bike-footer {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .bike-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+    .bike-cta {
+      width: 40px; height: 40px;
+      background: var(--rust);
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .bike-cta:hover { background: var(--rust-dark); transform: scale(1.1); }
+    .bike-cta svg { width: 16px; height: 16px; fill: none; stroke: white; stroke-width: 2; }
+
+    /* WHY VELO */
+    .features-section {
+      background: var(--cream);
+      color: var(--black);
+      padding: 8rem 4rem;
+    }
+    .features-section .section-title { color: var(--black); }
+    .features-section .section-label { color: var(--rust); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 4rem;
+    }
+    .feature-card {
+      background: white;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+    .feature-card:hover { background: #f9f6f1; }
+    .feature-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(201,79,42,0.12);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .feature-icon {
+      width: 44px; height: 44px;
+      background: var(--rust);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .feature-icon svg { width: 20px; height: 20px; stroke: white; fill: none; stroke-width: 2; }
+    .feature-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: var(--black);
+    }
+    .feature-text {
+      font-size: 0.85rem;
+      color: #6b6560;
+      line-height: 1.7;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-section {
+      background: #0d0d0d;
+      padding: 8rem 4rem;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2px;
+      margin-top: 4rem;
+    }
+    .testimonial-card {
+      background: #111;
+      padding: 3rem;
+    }
+    .stars {
+      display: flex; gap: 4px; margin-bottom: 1.5rem;
+    }
+    .star { color: var(--gold); font-size: 1rem; }
+    .testimonial-text {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--rust);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: white;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .author-role {
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-top: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      position: relative;
+      background: var(--rust);
+      padding: 8rem 4rem;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cta-bg {
+      position: absolute; inset: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30vw;
+      color: rgba(0,0,0,0.08);
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+      letter-spacing: -0.05em;
+    }
+    .cta-content { position: relative; z-index: 2; }
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 8rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+    .cta-sub {
+      margin: 1.5rem auto;
+      max-width: 480px;
+      color: rgba(245,242,237,0.8);
+      line-height: 1.7;
+    }
+    .cta-actions { margin-top: 3rem; display: flex; gap: 1rem; justify-content: center; }
+    .btn-white {
+      background: var(--white);
+      color: var(--rust);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-white:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      border-top: 1px solid #1a1a1a;
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+    }
+    .footer-brand .nav-logo { display: block; margin-bottom: 1rem; }
+    .footer-tagline {
+      color: var(--gray);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+    .footer-col h4 {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light-gray);
+      margin-bottom: 1.5rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      background: var(--black);
+      border-top: 1px solid #1a1a1a;
+      padding: 1.5rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy {
+      color: var(--gray);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    .footer-socials { display: flex; gap: 1.5rem; }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid #222;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-link:hover { border-color: var(--rust); color: var(--rust); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">VE<span>L</span>O</a>
+    <ul class="nav-links">
+      <li><a href="#bikes">Bikes</a></li>
+      <li><a href="#features">Why Velo</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#" class="nav-cta">Shop Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">New Collection 2026</p>
+      <h1 class="hero-title">
+        RIDE<br>
+        THE <span class="accent">EDGE</span><br>
+        <span class="italic">Free.</span>
+      </h1>
+      <p class="hero-sub">Precision-engineered bikes for riders who refuse to compromise. Every weld, every gear, every ride — crafted for the relentless.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Explore Collection</button>
+        <button class="btn-outline">Watch Film</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val">120<span>+</span></div>
+          <div class="stat-label">Models Available</div>
+        </div>
+        <div>
+          <div class="stat-val">48<span>K</span></div>
+          <div class="stat-label">Riders Worldwide</div>
+        </div>
+        <div>
+          <div class="stat-val">15<span>Y</span></div>
+          <div class="stat-label">Years of Craft</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-bg-text">VELO</div>
+      <div class="bike-visual">
+        <!-- Inline SVG bike -->
+        <svg class="bike-svg-wrap" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <!-- Rear wheel -->
+          <circle cx="185" cy="270" r="110" stroke="#2a2a2a" stroke-width="18"/>
+          <circle cx="185" cy="270" r="110" stroke="#c94f2a" stroke-width="5" stroke-dasharray="20 10" opacity="0.7"/>
+          <circle cx="185" cy="270" r="82" stroke="#1e1e1e" stroke-width="8"/>
+          <circle cx="185" cy="270" r="18" fill="#c94f2a"/>
+          <circle cx="185" cy="270" r="10" fill="#0a0a0a"/>
+          <!-- Spokes rear -->
+          <line x1="185" y1="188" x2="185" y2="352" stroke="#2e2e2e" stroke-width="2"/>
+          <line x1="103" y1="270" x2="267" y2="270" stroke="#2e2e2e" stroke-width="2"/>
+          <line x1="127" y1="212" x2="243" y2="328" stroke="#2e2e2e" stroke-width="2"/>
+          <line x1="243" y1="212" x2="127" y2="328" stroke="#2e2e2e" stroke-width="2"/>
+
+          <!-- Front wheel -->
+          <circle cx="515" cy="270" r="110" stroke="#2a2a2a" stroke-width="18"/>
+          <circle cx="515" cy="270" r="110" stroke="#c94f2a" stroke-width="5" stroke-dasharray="20 10" opacity="0.7"/>
+          <circle cx="515" cy="270" r="82" stroke="#1e1e1e" stroke-width="8"/>
+          <circle cx="515" cy="270" r="18" fill="#c94f2a"/>
+          <circle cx="515" cy="270" r="10" fill="#0a0a0a"/>
+          <!-- Spokes front -->
+          <line x1="515" y1="188" x2="515" y2="352" stroke="#2e2e2e" stroke-width="2"/>
+          <line x1="433" y1="270" x2="597" y2="270" stroke="#2e2e2e" stroke-width="2"/>
+          <line x1="457" y1="212" x2="573" y2="328" stroke="#2e2e2e" stroke-width="2"/>
+          <line x1="573" y1="212" x2="457" y2="328" stroke="#2e2e2e" stroke-width="2"/>
+
+          <!-- Frame -->
+          <!-- Top tube -->
+          <line x1="230" y1="145" x2="450" y2="145" stroke="#c94f2a" stroke-width="12" stroke-linecap="round"/>
+          <!-- Down tube -->
+          <line x1="230" y1="145" x2="310" y2="270" stroke="#d4a843" stroke-width="12" stroke-linecap="round"/>
+          <!-- Seat tube -->
+          <line x1="310" y1="270" x2="310" y2="140" stroke="#c94f2a" stroke-width="10" stroke-linecap="round"/>
+          <!-- Chain stays -->
+          <line x1="310" y1="270" x2="185" y2="270" stroke="#888" stroke-width="8" stroke-linecap="round"/>
+          <!-- Seat stays -->
+          <line x1="310" y1="140" x2="185" y2="270" stroke="#666" stroke-width="6" stroke-linecap="round"/>
+          <!-- Fork -->
+          <line x1="450" y1="145" x2="515" y2="270" stroke="#c94f2a" stroke-width="10" stroke-linecap="round"/>
+          <line x1="450" y1="145" x2="480" y2="210" stroke="#c94f2a" stroke-width="10" stroke-linecap="round"/>
+
+          <!-- Seat post -->
+          <line x1="310" y1="140" x2="310" y2="105" stroke="#aaa" stroke-width="6" stroke-linecap="round"/>
+          <!-- Saddle -->
+          <ellipse cx="310" cy="100" rx="45" ry="10" fill="#222" stroke="#555" stroke-width="2"/>
+
+          <!-- Handlebar -->
+          <line x1="450" y1="145" x2="450" y2="110" stroke="#aaa" stroke-width="7" stroke-linecap="round"/>
+          <line x1="430" y1="110" x2="470" y2="110" stroke="#aaa" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="430" cy="110" r="6" fill="#c94f2a"/>
+          <circle cx="470" cy="110" r="6" fill="#c94f2a"/>
+
+          <!-- Pedal cranks -->
+          <circle cx="310" cy="270" r="14" fill="#1a1a1a" stroke="#c94f2a" stroke-width="3"/>
+          <line x1="310" y1="270" x2="340" y2="295" stroke="#888" stroke-width="6" stroke-linecap="round"/>
+          <rect x="336" y="291" width="20" height="8" rx="2" fill="#555" transform="rotate(10 346 295)"/>
+
+          <!-- Chain (decorative) -->
+          <path d="M310 270 Q 248 280 220 270 Q 200 263 195 270" stroke="#444" stroke-width="3" fill="none" stroke-dasharray="5 3"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marquee">
+      <span class="marquee-item">Road Bikes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Mountain Bikes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Electric Bikes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Gravel Bikes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Urban Cruisers</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">BMX & Track</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Folding Bikes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Road Bikes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Mountain Bikes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Electric Bikes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Gravel Bikes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Urban Cruisers</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">BMX & Track</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Folding Bikes</span>
+      <span class="marquee-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- BIKES SECTION -->
+  <section class="bikes-section" id="bikes">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-label">Our Collection</div>
+        <h2 class="section-title">FIND YOUR<br>RIDE</h2>
+      </div>
+      <a href="#" class="section-link">View All Bikes →</a>
+    </div>
+    <div class="bikes-grid">
+
+      <div class="bike-card reveal">
+        <div class="bike-card-inner">
+          <div class="bike-tag">⚡ Bestseller</div>
+          <div class="bike-img-wrap">
+            <!-- Carbon Road Bike SVG -->
+            <svg class="bike-icon" viewBox="0 0 340 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="85" cy="130" r="55" stroke="#333" stroke-width="10"/>
+              <circle cx="85" cy="130" r="55" stroke="#c94f2a" stroke-width="3" stroke-dasharray="12 6" opacity="0.6"/>
+              <circle cx="85" cy="130" r="38" stroke="#1e1e1e" stroke-width="5"/>
+              <circle cx="85" cy="130" r="9" fill="#c94f2a"/>
+              <line x1="85" y1="92" x2="85" y2="168" stroke="#2e2e2e" stroke-width="1.5"/>
+              <line x1="47" y1="130" x2="123" y2="130" stroke="#2e2e2e" stroke-width="1.5"/>
+              <line x1="58" y1="103" x2="112" y2="157" stroke="#2e2e2e" stroke-width="1.5"/>
+              <line x1="112" y1="103" x2="58" y2="157" stroke="#2e2e2e" stroke-width="1.5"/>
+
+              <circle cx="255" cy="130" r="55" stroke="#333" stroke-width="10"/>
+              <circle cx="255" cy="130" r="55" stroke="#c94f2a" stroke-width="3" stroke-dasharray="12 6" opacity="0.6"/>
+              <circle cx="255" cy="130" r="38" stroke="#1e1e1e" stroke-width="5"/>
+              <circle cx="255" cy="130" r="9" fill="#c94f2a"/>
+              <line x1="255" y1="92" x2="255" y2="168" stroke="#2e2e2e" stroke-width="1.5"/>
+              <line x1="217" y1="130" x2="293" y2="130" stroke="#2e2e2e" stroke-width="1.5"/>
+              <line x1="228" y1="103" x2="282" y2="157" stroke="#2e2e2e" stroke-width="1.5"/>
+              <line x1="282" y1="103" x2="228" y2="157" stroke="#2e2e2e" stroke-width="1.5"/>
+
+              <line x1="115" y1="68" x2="215" y2="68" stroke="#c94f2a" stroke-width="7" stroke-linecap="round"/>
+              <line x1="115" y1="68" x2="152" y2="130" stroke="#d4a843" stroke-width="7" stroke-linecap="round"/>
+              <line x1="152" y1="130" x2="152" y2="65" stroke="#c94f2a" stroke-width="6" stroke-linecap="round"/>
+              <line x1="152" y1="130" x2="85" y2="130" stroke="#555" stroke-width="5" stroke-linecap="round"/>
+              <line x1="152" y1="65" x2="85" y2="130" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+              <line x1="215" y1="68" x2="255" y2="130" stroke="#c94f2a" stroke-width="6" stroke-linecap="round"/>
+              <line x1="215" y1="68" x2="215" y2="48" stroke="#888" stroke-width="4" stroke-linecap="round"/>
+              <line x1="200" y1="48" x2="228" y2="48" stroke="#888" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="152" cy="62" rx="24" ry="6" fill="#1a1a1a" stroke="#444" stroke-width="1.5"/>
+              <circle cx="152" cy="130" r="8" fill="#1a1a1a" stroke="#c94f2a" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="bike-name">Apex Carbon Pro</h3>
+          <p class="bike-desc">Full carbon frame, 22-speed Shimano Ultegra, aero geometry. Built for the podium.</p>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,85,000</div>
+            <button class="bike-cta">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card reveal reveal-delay-1">
+        <div class="bike-card-inner">
+          <div class="bike-tag">🏔 Trail</div>
+          <div class="bike-img-wrap">
+            <svg class="bike-icon" viewBox="0 0 300 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="75" cy="120" r="50" stroke="#3a3a3a" stroke-width="12"/>
+              <circle cx="75" cy="120" r="50" stroke="#c94f2a" stroke-width="3" opacity="0.5"/>
+              <circle cx="75" cy="120" r="33" stroke="#1e1e1e" stroke-width="7"/>
+              <circle cx="75" cy="120" r="8" fill="#c94f2a"/>
+              <line x1="75" y1="87" x2="75" y2="153" stroke="#2e2e2e" stroke-width="1.5"/>
+              <line x1="42" y1="120" x2="108" y2="120" stroke="#2e2e2e" stroke-width="1.5"/>
+
+              <circle cx="225" cy="120" r="50" stroke="#3a3a3a" stroke-width="12"/>
+              <circle cx="225" cy="120" r="50" stroke="#c94f2a" stroke-width="3" opacity="0.5"/>
+              <circle cx="225" cy="120" r="33" stroke="#1e1e1e" stroke-width="7"/>
+              <circle cx="225" cy="120" r="8" fill="#c94f2a"/>
+              <line x1="225" y1="87" x2="225" y2="153" stroke="#2e2e2e" stroke-width="1.5"/>
+              <line x1="192" y1="120" x2="258" y2="120" stroke="#2e2e2e" stroke-width="1.5"/>
+
+              <path d="M105 60 L130 120 L75 120" stroke="#c94f2a" stroke-width="8" stroke-linejoin="round" fill="none"/>
+              <line x1="105" y1="60" x2="200" y2="60" stroke="#c94f2a" stroke-width="7" stroke-linecap="round"/>
+              <line x1="130" y1="120" x2="200" y2="60" stroke="#d4a843" stroke-width="7" stroke-linecap="round"/>
+              <line x1="130" y1="120" x2="225" y2="120" stroke="#555" stroke-width="6" stroke-linecap="round"/>
+              <line x1="200" y1="60" x2="225" y2="120" stroke="#c94f2a" stroke-width="6" stroke-linecap="round"/>
+              <line x1="200" y1="60" x2="200" y2="38" stroke="#888" stroke-width="5"/>
+              <ellipse cx="130" cy="57" rx="20" ry="5" fill="#1a1a1a" stroke="#333"/>
+              <line x1="185" y1="38" x2="215" y2="38" stroke="#888" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="bike-name">Terra Shred 29</h3>
+          <p class="bike-desc">29" wheels, 140mm travel fork, dropper post. Shred every trail with confidence.</p>
+          <div class="bike-footer">
+            <div class="bike-price">₹92,000</div>
+            <button class="bike-cta">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card reveal reveal-delay-2">
+        <div class="bike-card-inner">
+          <div class="bike-tag">🏙 Urban</div>
+          <div class="bike-img-wrap">
+            <svg class="bike-icon" viewBox="0 0 300 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="75" cy="120" r="50" stroke="#333" stroke-width="10"/>
+              <circle cx="75" cy="120" r="35" stroke="#1e1e1e" stroke-width="5"/>
+              <circle cx="75" cy="120" r="8" fill="#d4a843"/>
+              <circle cx="225" cy="120" r="50" stroke="#333" stroke-width="10"/>
+              <circle cx="225" cy="120" r="35" stroke="#1e1e1e" stroke-width="5"/>
+              <circle cx="225" cy="120" r="8" fill="#d4a843"/>
+              <line x1="105" y1="62" x2="195" y2="62" stroke="#d4a843" stroke-width="8" stroke-linecap="round"/>
+              <line x1="105" y1="62" x2="140" y2="120" stroke="#888" stroke-width="7" stroke-linecap="round"/>
+              <line x1="140" y1="120" x2="75" y2="120" stroke="#555" stroke-width="6" stroke-linecap="round"/>
+              <line x1="140" y1="120" x2="225" y2="120" stroke="#555" stroke-width="6" stroke-linecap="round"/>
+              <line x1="195" y1="62" x2="225" y2="120" stroke="#d4a843" stroke-width="6" stroke-linecap="round"/>
+              <line x1="140" y1="62" x2="140" y2="40" stroke="#888" stroke-width="5"/>
+              <ellipse cx="140" cy="37" rx="22" ry="6" fill="#222" stroke="#555"/>
+              <line x1="195" y1="62" x2="195" y2="40" stroke="#888" stroke-width="5"/>
+              <line x1="180" y1="40" x2="210" y2="40" stroke="#aaa" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="180" cy="40" r="4" fill="#d4a843"/>
+              <circle cx="210" cy="40" r="4" fill="#d4a843"/>
+            </svg>
+          </div>
+          <h3 class="bike-name">Metro Glide</h3>
+          <p class="bike-desc">Sleek urban commuter. Internal gear hub, fender-ready, belt drive. City-proof.</p>
+          <div class="bike-footer">
+            <div class="bike-price">₹54,500</div>
+            <button class="bike-cta">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card reveal reveal-delay-3">
+        <div class="bike-card-inner">
+          <div class="bike-tag">⚡ E-Bike</div>
+          <div class="bike-img-wrap">
+            <svg class="bike-icon" viewBox="0 0 300 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="75" cy="120" r="50" stroke="#333" stroke-width="10"/>
+              <circle cx="75" cy="120" r="50" stroke="#4ade80" stroke-width="3" opacity="0.5"/>
+              <circle cx="75" cy="120" r="35" stroke="#1e1e1e" stroke-width="5"/>
+              <circle cx="75" cy="120" r="12" fill="#4ade80" opacity="0.8"/>
+              <circle cx="225" cy="120" r="50" stroke="#333" stroke-width="10"/>
+              <circle cx="225" cy="120" r="50" stroke="#4ade80" stroke-width="3" opacity="0.5"/>
+              <circle cx="225" cy="120" r="35" stroke="#1e1e1e" stroke-width="5"/>
+              <circle cx="225" cy="120" r="12" fill="#4ade80" opacity="0.8"/>
+              <line x1="105" y1="62" x2="195" y2="62" stroke="#c94f2a" stroke-width="7" stroke-linecap="round"/>
+              <line x1="105" y1="62" x2="140" y2="120" stroke="#c94f2a" stroke-width="7" stroke-linecap="round"/>
+              <line x1="140" y1="120" x2="195" y2="62" stroke="#d4a843" stroke-width="6" stroke-linecap="round"/>
+              <line x1="140" y1="120" x2="75" y2="120" stroke="#555" stroke-width="6" stroke-linecap="round"/>
+              <line x1="140" y1="120" x2="225" y2="120" stroke="#555" stroke-width="6" stroke-linecap="round"/>
+              <line x1="195" y1="62" x2="225" y2="120" stroke="#c94f2a" stroke-width="6" stroke-linecap="round"/>
+              <!-- Battery -->
+              <rect x="115" y="82" width="50" height="22" rx="4" fill="#1a2a1a" stroke="#4ade80" stroke-width="2"/>
+              <rect x="163" y="87" width="5" height="12" rx="1" fill="#4ade80"/>
+              <rect x="118" y="85" width="14" height="16" rx="2" fill="#4ade80" opacity="0.7"/>
+              <line x1="140" y1="60" x2="140" y2="40" stroke="#888" stroke-width="5"/>
+              <ellipse cx="140" cy="37" rx="22" ry="6" fill="#1a1a1a" stroke="#444"/>
+              <line x1="195" y1="62" x2="195" y2="40" stroke="#888" stroke-width="5"/>
+              <line x1="182" y1="40" x2="208" y2="40" stroke="#aaa" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="bike-name">Volt X1 E-Bike</h3>
+          <p class="bike-desc">250W motor, 80km range, smart app integration. The future of urban riding.</p>
+          <div class="bike-footer">
+            <div class="bike-price">₹1,28,000</div>
+            <button class="bike-cta">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY VELO -->
+  <section class="features-section" id="features">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title" style="color:var(--black)">THE VELO<br>DIFFERENCE</h2>
+      </div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-num">01</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="feature-title">Precision Engineering</div>
+        <p class="feature-text">Every component is hand-selected and tested to aerospace tolerances. We don't do "good enough."</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-num">02</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="feature-title">72-Hour Delivery</div>
+        <p class="feature-text">Order today, ride this weekend. Nationwide delivery with white-glove assembly service included.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-num">03</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="feature-title">5-Year Warranty</div>
+        <p class="feature-text">Lifetime frame warranty and 5 years on components. Ride with zero compromise, zero worry.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-num">04</div>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="feature-title">Expert Community</div>
+        <p class="feature-text">Join 48,000+ riders. Get free fit consultations, group rides, and lifetime service at any Velo hub.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-label">Rider Stories</div>
+        <h2 class="section-title">WHAT THEY<br>SAY</h2>
+      </div>
+      <a href="#" class="section-link">Read All Reviews →</a>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The Apex Carbon Pro changed everything. I shaved 12 minutes off my Bandra-Worli ride. Worth every rupee — and then some."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AR</div>
+          <div>
+            <div class="author-name">Arjun Rao</div>
+            <div class="author-role">Amateur Road Racer · Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The Volt X1 makes my daily Bangalore commute a joy. Glides through traffic, charges overnight. My car hasn't moved in two months."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PK</div>
+          <div>
+            <div class="author-name">Priya Krishnan</div>
+            <div class="author-role">Urban Commuter · Bengaluru</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Terra Shred handles Nandi Hills trails like it was built for them. The suspension setup guidance from the Velo team was invaluable."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SM</div>
+          <div>
+            <div class="author-name">Sameer Mehta</div>
+            <div class="author-role">Trail Enthusiast · Pune</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-bg">GO</div>
+    <div class="cta-content">
+      <h2 class="cta-title">YOUR RIDE<br>AWAITS</h2>
+      <p class="cta-sub">120+ bikes. Free delivery. 5-year warranty. Zero excuses. Find your perfect ride today.</p>
+      <div class="cta-actions">
+        <button class="btn-white">Shop the Collection</button>
+        <button class="btn-outline" style="border-color:rgba(255,255,255,0.4); color: white;">Book a Test Ride</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">VE<span>L</span>O</a>
+      <p class="footer-tagline">Precision-crafted bikes for riders who demand more from every kilometre.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul class="footer-links">
+        <li><a href="#">Road Bikes</a></li>
+        <li><a href="#">Mountain Bikes</a></li>
+        <li><a href="#">E-Bikes</a></li>
+        <li><a href="#">Urban Bikes</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#">About Velo</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul class="footer-links">
+        <li><a href="#">Find a Store</a></li>
+        <li><a href="#">Service & Repair</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Velo Bikes Pvt. Ltd. All rights reserved.</span>
+    <div class="footer-socials">
+      <a href="#" class="social-link">IG</a>
+      <a href="#" class="social-link">TW</a>
+      <a href="#" class="social-link">YT</a>
+      <a href="#" class="social-link">FB</a>
+    </div>
+  </div>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const trail = document.getElementById('cursorTrail');
+    let mx = 0, my = 0, tx = 0, ty = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+    });
+    function animTrail() {
+      tx += (mx - tx) * 0.12;
+      ty += (my - ty) * 0.12;
+      trail.style.transform = `translate(${tx - 18}px, ${ty - 18}px)`;
+      requestAnimationFrame(animTrail);
+    }
+    animTrail();
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Marquee duplication for seamless loop
+    const track = document.getElementById('marquee');
+    track.innerHTML += track.innerHTML;
+  </script>
+</body>
+</html>
